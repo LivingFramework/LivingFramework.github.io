@@ -21,6 +21,8 @@ Start here. Most projects never need more than these four files.
 | [TRUTH-PROTOCOL.md](TRUTH-PROTOCOL.md) | Anti-sycophancy, evidence labelling, confidence levels, and verification rules |
 | [FAILURE-RECOVERY.md](FAILURE-RECOVERY.md) | Visible repair protocol (`STOP → DIAGNOSE → ROLLBACK → NOTE`) and explicit approval rule |
 
+The other four templates are in [optional/](optional/). Looking for the original 2025 templates? They are kept unchanged in [legacy/2025/](legacy/2025/).
+
 ---
 
 ## Quick Start
