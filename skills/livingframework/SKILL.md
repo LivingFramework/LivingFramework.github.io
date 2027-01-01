@@ -5,25 +5,25 @@ description: Applies LivingFramework governance to important, long-running, or h
 
 # LivingFramework
 
-The AI needs access to the current authoritative project state. This skill points to the governance files. It does not replace them.
+The AI needs access to the current authoritative project state. This skill bundles the four core LivingFramework templates and the project `AGENTS.md` template in `references/`. It points to your project's filled-in governance files; it does not replace them.
 
-Find the governance files first. In a Level 4 setup they are in `00-governance/`. If a file cannot be accessed, ask the user to paste or attach it.
+Find the user's governance files first (in the project root, or in `00-governance/` for a Level 4 setup). If a file cannot be accessed, ask the user to paste or attach it. Never treat blank templates in `references/` as live project state.
 
 ## 1. Choose the adoption level
 
-Use `ADOPTION_LEVELS.md`. Use the lightest structure that protects the work.
+Use the lightest structure that protects the work ([ADOPTION_LEVELS.md](https://github.com/LivingFramework/LivingFramework.github.io/blob/main/optional/ADOPTION_LEVELS.md)):
 
-- Level 0 — Native AI Only
-- Level 1 — Light Governance: `RUNNING-DOCUMENT.md` (optional `SESSION-START-PROTOCOL.md`)
-- Level 2 — Governed Work: add `CANONICAL-NUMBERS.md`, `FAILURE-RECOVERY.md`, `SESSION-START-PROTOCOL.md`
-- Level 3 — Partnership Governance: add `PARTNERSHIP-AGREEMENT.md`, `TRUTH-PROTOCOL.md`
-- Level 4 — Agent / Agentic Workflow Governance: add `FOLDER-STRUCTURE.md`, and `Agent_Session_Updates.md` if background work runs
+- **Level 0 — Native AI Only**
+- **Level 1 — Light Governance:** `RUNNING-DOCUMENT.md` (optional `SESSION-START-PROTOCOL.md`)
+- **Level 2 — Governed Work:** add `CANONICAL-NUMBERS.md`, `FAILURE-RECOVERY.md`, `SESSION-START-PROTOCOL.md`
+- **Level 3 — Partnership Governance:** add `PARTNERSHIP-AGREEMENT.md`, `TRUTH-PROTOCOL.md`
+- **Level 4 — Agent / Agentic Workflow Governance:** add `FOLDER-STRUCTURE.md`, `AGENTS.md`, and `Agent_Session_Updates.md` if background work runs
 
 If governance feels like bureaucracy, simplify it.
 
 ## 2. Session start
 
-Before important work, use the Minimum Viable Start from `SESSION-START-PROTOCOL.md`:
+Before important work, use the Minimum Viable Start ([SESSION-START-PROTOCOL.md](https://github.com/LivingFramework/LivingFramework.github.io/blob/main/optional/SESSION-START-PROTOCOL.md)):
 
 ```text
 Use the current RUNNING-DOCUMENT.md as the authoritative project state.
@@ -38,13 +38,13 @@ For important, high-stakes, stale, or multi-file work, use the Full Session Star
 
 ## 3. Authority
 
-- `RUNNING-DOCUMENT.md` defines the current authoritative state.
-- `CANONICAL-NUMBERS.md` is the authoritative source for figures. If a number is not there or in an explicitly linked authoritative source, flag that and ask before using it.
+- The user's `RUNNING-DOCUMENT.md` defines the current authoritative state (template: [references/RUNNING-DOCUMENT.md](references/RUNNING-DOCUMENT.md)).
+- The user's `CANONICAL-NUMBERS.md` is the authoritative source for figures (template: [references/CANONICAL-NUMBERS.md](references/CANONICAL-NUMBERS.md)). If a number is not there or in an explicitly linked authoritative source, flag that and ask before using it.
 - **Memory is not authority.** If memory conflicts with the current Running Document or canonical source, the explicit source wins.
 
 ## 4. Truth Protocol
 
-Follow `TRUTH-PROTOCOL.md`.
+Follow [references/TRUTH-PROTOCOL.md](references/TRUTH-PROTOCOL.md).
 
 - **Uncertainty is labelled.** Separate fact, inference, speculation, and missing data. For important claims, you may also ask for a confidence level — a number, not an adjective (from AWEN).
 - **Source matters.** For important claims, identify the file, source, assumption, or reasoning basis.
@@ -56,7 +56,7 @@ The AI must get explicit approval before it sends, deletes, publishes, or spends
 
 ## 6. When something drifts
 
-Use `FAILURE-RECOVERY.md`:
+Use [references/FAILURE-RECOVERY.md](references/FAILURE-RECOVERY.md):
 
 ```text
 STOP → DIAGNOSE → ROLLBACK → NOTE
@@ -66,16 +66,20 @@ Do not fix forward until you know what broke. After rollback, re-check the repai
 
 ## 7. Update the Running Document
 
-Update `RUNNING-DOCUMENT.md` when decisions, files, numbers, or rules change. Before closing important work, use the Session End Protocol in `SESSION-START-PROTOCOL.md`.
+Update the project's `RUNNING-DOCUMENT.md` when decisions, files, numbers, or rules change. Before closing important work, use the Session End Protocol in [SESSION-START-PROTOCOL.md](https://github.com/LivingFramework/LivingFramework.github.io/blob/main/optional/SESSION-START-PROTOCOL.md).
 
-## Files this skill points to
+## Bundled references
 
-- `ADOPTION_LEVELS.md`
-- `SESSION-START-PROTOCOL.md`
-- `RUNNING-DOCUMENT.md`
-- `CANONICAL-NUMBERS.md`
-- `TRUTH-PROTOCOL.md`
-- `FAILURE-RECOVERY.md`
-- `FOLDER-STRUCTURE.md` (Level 4)
-- `AGENTS.md`
-- `SETUP-GUIDE.md`
+- [references/RUNNING-DOCUMENT.md](references/RUNNING-DOCUMENT.md)
+- [references/CANONICAL-NUMBERS.md](references/CANONICAL-NUMBERS.md)
+- [references/TRUTH-PROTOCOL.md](references/TRUTH-PROTOCOL.md)
+- [references/FAILURE-RECOVERY.md](references/FAILURE-RECOVERY.md)
+- [references/AGENTS.template.md](references/AGENTS.template.md)
+
+## Optional templates and guides (GitHub)
+
+- [optional/ADOPTION_LEVELS.md](https://github.com/LivingFramework/LivingFramework.github.io/blob/main/optional/ADOPTION_LEVELS.md)
+- [optional/SESSION-START-PROTOCOL.md](https://github.com/LivingFramework/LivingFramework.github.io/blob/main/optional/SESSION-START-PROTOCOL.md)
+- [optional/PARTNERSHIP-AGREEMENT.md](https://github.com/LivingFramework/LivingFramework.github.io/blob/main/optional/PARTNERSHIP-AGREEMENT.md)
+- [optional/FOLDER-STRUCTURE.md](https://github.com/LivingFramework/LivingFramework.github.io/blob/main/optional/FOLDER-STRUCTURE.md)
+- [SETUP-GUIDE.md](https://github.com/LivingFramework/LivingFramework.github.io/blob/main/SETUP-GUIDE.md)
