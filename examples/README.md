@@ -1,6 +1,6 @@
 # Filled-In Examples
 
-> See the seven governance templates in action, for two different contexts.
+> See the seven governance templates in action, for three different contexts.
 
 Blank templates tell you what to fill in. These examples show you what they look like when filled in — with real projects, real rules, real failure episodes, and real decisions.
 
@@ -28,13 +28,27 @@ A strategy consultant managing three simultaneous client projects (B2B SaaS, non
 A postdoctoral sociologist writing a 90,000-word monograph while managing journal submissions and funding applications. Month 8 of collaboration.
 
 **Key features:**
-- Absolute citation prohibition — created after Claude fabricated a Mouffe reference in month 1
+- Absolute citation prohibition — created after the AI fabricated a Mouffe reference in month 1
 - Evidential language levels (suggest/indicate/demonstrate) with rules for each
 - Three documented failures with root causes, repairs, and rule changes
 - Word count tracking by chapter and section against targets
 - Read-only interview transcript folder with participant code system
 
 **Best for:** Academic researchers, writers, or anyone where fabrication of sources carries serious professional consequences.
+
+---
+
+### [Policy Servicing — Rowan Hale](insurance-policy-servicing/)
+
+A policy servicing team lead at Lindenmoor Health, a fictional UK health insurer, using AI to draft member letters, renewal replies and complaint summaries. Month 4 of collaboration.
+
+**Key features:**
+- The AI drafts, a human approves, and the AI never decides claims or coverage
+- Premium, excess and SLA figures kept in `CANONICAL-NUMBERS.md`, with last year's excess kept as deprecated
+- One documented failure: a renewal reply quoted last year's Plus excess of £200 instead of the current £250
+- Member correspondence kept as read-only inputs
+
+**Best for:** Customer servicing, complaints handling, or any work where an AI drafts and a person must approve before anything is sent.
 
 ---
 
@@ -53,7 +67,7 @@ A postdoctoral sociologist writing a 90,000-word monograph while managing journa
 Every example demonstrates the same core pattern:
 
 1. **Running Document** = real project information, not placeholders
-2. **Canonical Numbers** = actual figures Claude can reference without reconstructing
+2. **Canonical Numbers** = actual figures the AI can reference without reconstructing
 3. **Truth Protocol** = rules specific to the work context, not generic advice
 4. **Failure Recovery** = real failures documented with root causes and fixes
 5. **Rules evolve** — the rules in the Running Document were created after failures, not before them
