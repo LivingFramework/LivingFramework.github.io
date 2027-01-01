@@ -1,4 +1,4 @@
-# Folder Structure — Dr. Zara Ali's Cowork Setup
+# Folder Structure — Dr. Zara Ali's Agent Setup
 
 > Zara's actual folder organisation for her postdoctoral research.
 
@@ -7,7 +7,7 @@
 ## Zara's Folder Structure
 
 ```
-📁 Claude/                                      ← Main Cowork folder
+📁 AI/                                          ← Main agent folder
 │
 ├── 📁 00-governance/                           ← Read first every session
 │   ├── RUNNING-DOCUMENT.md                     ← Active memory + project tracking
@@ -17,7 +17,7 @@
 │   ├── FAILURE-RECOVERY.md                    ← Failure log (incl. F-001 citation)
 │   └── CANONICAL-NUMBERS.md                   ← Word counts, deadlines, interview counts
 │
-├── 📁 01-inputs/                               ← Source material. Claude reads only.
+├── 📁 01-inputs/                               ← Source material. The AI reads only.
 │   ├── interview-transcripts/                  ← Raw transcripts (never edited)
 │   │   ├── Barcelona/                          ← B-01 through B-12
 │   │   ├── Amsterdam/                          ← A-01 through A-11
@@ -62,7 +62,7 @@
 
 **Version numbering:** Each new major structural revision increments the version number. Prose-only edits do not. `v4` indicates a structural change from `v3`.
 
-**FINAL designation:** Only Zara can mark a file FINAL, and only after it has been reviewed and approved. Claude never upgrades a file to FINAL status.
+**FINAL designation:** Only Zara can mark a file FINAL, and only after it has been reviewed and approved. The AI never upgrades a file to FINAL status.
 
 **Interview transcript codes:**
 - Barcelona: B-01 through B-12
@@ -71,20 +71,20 @@
 
 These codes are used throughout all working documents. Participant names never appear in working files.
 
-**The citation rule in files:** Any draft document can contain `[CITATION NEEDED: ...]` placeholders. These are filled by Zara before submission, never by Claude.
+**The citation rule in files:** Any draft document can contain `[CITATION NEEDED: ...]` placeholders. These are filled by Zara before submission, never by the AI.
 
 ---
 
 ## Why Inputs Are Read-Only
 
-The interview transcripts and field notes in `01-inputs/` are primary research data. They are never edited, paraphrased, or modified by Claude. Claude reads them to understand context; Zara interprets them for the argument.
+The interview transcripts and field notes in `01-inputs/` are primary research data. They are never edited, paraphrased, or modified by the AI. The AI reads them to understand context; Zara interprets them for the argument.
 
-This separation protects the integrity of the empirical record. If Claude were to modify a transcript (even accidentally), the original participant voice would be corrupted and would require reconstruction from a recording.
+This separation protects the integrity of the empirical record. If the AI were to modify a transcript (even accidentally), the original participant voice would be corrupted and would require reconstruction from a recording.
 
 ---
 
 ## Archive Discipline
 
-Zara experienced one version confusion incident in Chapter 3: a paragraph Claude helped revise in `v5` disappeared from `v6` because the wrong starting file was used. The archive now makes clear which file is canonical, and the Corrections Log tracks when versions are deprecated.
+Zara experienced one version confusion incident in Chapter 3: a paragraph the AI helped revise in `v5` disappeared from `v6` because the wrong starting file was used. The archive now makes clear which file is canonical, and the Corrections Log tracks when versions are deprecated.
 
 **Rule:** When a new draft version is created, move the previous one to `04-archive/` with the `DEPRECATED-` prefix before starting work on the new version.
