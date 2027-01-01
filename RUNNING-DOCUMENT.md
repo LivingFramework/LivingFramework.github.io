@@ -1,10 +1,10 @@
 # Running Document
 
-> The current project state for Claude or Cowork. Keep this authoritative, current, and easy for the AI to load.
+> The current project state for your AI or agent. Keep this authoritative, current, and easy for the AI to load.
 
-This is your continuity artefact. Modern Claude workflows may include project files, memory, uploaded documents, connectors, or Cowork folders. Those features help Claude access context, but this document defines the current authoritative state.
+This is your continuity artefact. Modern AI workflows may include project files, memory, uploaded documents, connectors, or agent folders. Those features help the AI access context, but this document defines the current authoritative state.
 
-Claude does not need this pasted every time if it can already access the current file. Claude does need to confirm it is using the current version before important work.
+The AI does not need this pasted every time if it can already access the current file. The AI does need to confirm it is using the current version before important work.
 
 **Context check prompt:**
 > "Use the current RUNNING-DOCUMENT.md as the authoritative project state. Confirm the current goal, active rules, and next action before we begin."
@@ -16,13 +16,13 @@ Claude does not need this pasted every time if it can already access the current
 **Last updated:** [DATE]  
 **Current version:** [VERSION]  
 **Status:** Active / Draft / Needs review  
-**Where Claude can access this:** [Claude Project / Cowork folder / shared doc / pasted context / other]
+**Where the AI can access this:** [AI Project / agent folder / shared doc / pasted context / other]
 
 ---
 
 ## Human Profile
 
-> Give Claude the context it should not have to infer.
+> Give the AI the context it should not have to infer.
 
 **Name:** [Your name]  
 **Background:** [Professional/personal context relevant to this work]  
@@ -42,7 +42,7 @@ Claude does not need this pasted every time if it can already access the current
 
 ---
 
-## Rules Claude Must Follow
+## Rules the AI Must Follow
 
 > These rules override convenience, memory, and inference.
 
@@ -51,6 +51,7 @@ Claude does not need this pasted every time if it can already access the current
 3. [e.g., "Do not use numbers unless they are in CANONICAL-NUMBERS.md or explicitly provided."]
 4. [e.g., "Challenge weak reasoning before helping execute it."]
 5. [e.g., "Ask one clarifying question only when truly blocking."]
+6. [e.g., "Get explicit approval before sending, deleting, publishing, or spending anything."]
 
 ---
 
@@ -70,7 +71,7 @@ Claude does not need this pasted every time if it can already access the current
 
 ## Current Project State
 
-> The concise truth Claude should use before acting.
+> The concise truth the AI should use before acting.
 
 **Current goal:** [Goal]  
 **Current phase:** [Phase]  
@@ -82,16 +83,16 @@ Claude does not need this pasted every time if it can already access the current
 
 ## Decisions Log
 
-| Date | Decision | Rationale | Status |
-|---|---|---|---|
-| [DATE] | [What was decided] | [Why] | Active / Superseded |
-| | | | |
+| Date | Decision | Rationale | Reversal condition | Status |
+|---|---|---|---|---|
+| [DATE] | [What was decided] | [Why] | [What evidence or event would reverse this] | Active / Superseded |
+| | | | | |
 
 ---
 
 ## Corrections Log
 
-> When Claude or the workflow gets something wrong, log it if it may recur.
+> When the AI or the workflow gets something wrong, log it if it may recur.
 
 | Date | What went wrong | Correction | Prevention rule |
 |---|---|---|---|
@@ -109,7 +110,7 @@ Claude does not need this pasted every time if it can already access the current
 
 ## Active Ideas
 
-> Not decisions yet. Useful context Claude should preserve without treating as final.
+> Not decisions yet. Useful context the AI should preserve without treating as final.
 
 - [Idea and brief context]
 - [Idea and brief context]
@@ -118,7 +119,7 @@ Claude does not need this pasted every time if it can already access the current
 
 ## Files In Play
 
-> This prevents Claude from using stale or non-authoritative files.
+> This prevents the AI from using stale or non-authoritative files.
 
 | File / Location | Status | Purpose | Notes |
 |---|---|---|---|
@@ -127,20 +128,20 @@ Claude does not need this pasted every time if it can already access the current
 
 ---
 
-## Native Claude / Cowork Context
+## Native AI / Agent Context
 
-> Record what Claude may be relying on outside this document.
+> Record what the AI may be relying on outside this document.
 
 | Context source | Status | Notes |
 |---|---|---|
-| Claude project instructions | Current / Stale / Unknown | [Notes] |
+| AI project / custom instructions | Current / Stale / Unknown | [Notes] |
 | Uploaded project files | Current / Stale / Unknown | [Notes] |
-| Claude memory / preferences | Useful / Ignore / Review | [Notes] |
+| AI memory / preferences | Useful / Ignore / Review | [Notes] |
 | Connectors / external sources | Connected / Not connected | [Notes] |
-| Cowork local folder | Active / Not used | [Notes] |
+| Agent local folder / workspace | Active / Not used | [Notes] |
 | Scheduled or background tasks | Active / Not used | [Notes] |
 
-**Rule:** If native memory or project context conflicts with this Running Document, this Running Document wins until updated.
+**Rule:** If native memory or project context conflicts with this Running Document, this Running Document wins until updated. If two external sources conflict and neither is yet authoritative, log both as open under Open Questions until you decide which wins (from Ritam).
 
 ---
 
@@ -175,7 +176,7 @@ Claude does not need this pasted every time if it can already access the current
 
 ## What I Am Watching
 
-> Things in the world relevant to this work. Claude should connect these when relevant, but must check freshness before relying on them.
+> Things in the world relevant to this work. The AI should connect these when relevant, but must check freshness before relying on them.
 
 - [Topic — why it matters]
 - [Topic — why it matters]
@@ -186,6 +187,6 @@ Claude does not need this pasted every time if it can already access the current
 
 The Running Document is not bureaucracy. It is the governed state of the collaboration.
 
-If it is stale, Claude may work from stale context. If it is current, Claude has a stable foundation.
+If it is stale, the AI may work from stale context. If it is current, the AI has a stable foundation.
 
 Update it when decisions, files, numbers, or rules change.
