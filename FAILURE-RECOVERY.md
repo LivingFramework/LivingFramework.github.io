@@ -1,6 +1,6 @@
 # Failure Recovery
 
-> What to do when Claude, Cowork, project files, memory, or workflow state drift.
+> What to do when your AI, agent, project files, memory, or workflow state drift.
 
 Long-horizon AI collaboration does not fail only through bad answers. It also fails through stale project state, wrong files, hidden assumptions, outdated memory, over-agreement, background task drift, and numbers that were never made authoritative.
 
@@ -29,8 +29,8 @@ The moment something feels off, stop the workflow.
 Do not:
 
 - keep generating output while diagnosing
-- let Cowork continue editing files
-- assume Claude's memory or project context is current
+- let the agent continue editing files
+- assume the AI's memory or project context is current
 - patch the visible symptom while leaving the source unclear
 
 **Prompt:**
@@ -50,7 +50,7 @@ Ask:
 
 - What was the last known good state?
 - Which file, decision, number, or instruction changed?
-- Was Claude using memory, project files, pasted context, connectors, or Cowork folder state?
+- Was the AI using memory, project files, pasted context, connectors, or agent folder state?
 - Which source was supposed to be authoritative?
 - Which failure type is this?
 
@@ -71,13 +71,13 @@ Do not repair yet.
 
 | # | Type | What it looks like |
 |---|---|---|
-| 1 | **Context / Memory Drift** | Claude relies on outdated memory, old project context, or an earlier decision. |
+| 1 | **Context / Memory Drift** | The AI relies on outdated memory, old project context, or an earlier decision. |
 | 2 | **Numerical Drift** | Numbers are reconstructed, guessed, copied from old context, or calculated from stale inputs. |
-| 3 | **File / Version Divergence** | Claude edits or references the wrong file; multiple versions become active. |
-| 4 | **Governance / Boundary Violation** | Claude ignores stated rules, project boundaries, or authority hierarchy. |
-| 5 | **Tool / Connector Drift** | Claude relies on connected data that is stale, incomplete, inaccessible, or misread. |
+| 3 | **File / Version Divergence** | The AI edits or references the wrong file; multiple versions become active. |
+| 4 | **Governance / Boundary Violation** | The AI ignores stated rules, project boundaries, or authority hierarchy. |
+| 5 | **Tool / Connector Drift** | The AI relies on connected data that is stale, incomplete, inaccessible, or misread. |
 | 6 | **Background Task Drift** | Scheduled or agentic work runs but is not reconciled with the live project state. |
-| 7 | **Sycophancy / Truth Drift** | Claude agrees too readily, softens critique, or changes position without evidence. |
+| 7 | **Sycophancy / Truth Drift** | The AI agrees too readily, softens critique, or changes position without evidence. |
 | 8 | **Cross-Domain Interference** | Assumptions from one project or domain leak into another. |
 
 Identifying the type speeds up the repair.
@@ -96,6 +96,7 @@ Actions:
 - re-check `CANONICAL-NUMBERS.md` if numbers are involved
 - pause or reconcile background tasks
 - confirm alignment before proceeding
+- re-check the repaired output in a fresh chat that contains only the authoritative files (a separate context avoids confirmation bias; from Niyom)
 
 **Prompt:**
 
@@ -117,7 +118,8 @@ Update:
 1. `RUNNING-DOCUMENT.md` Corrections Log
 2. `CANONICAL-NUMBERS.md` if numeric truth changed
 3. relevant file status / archive notes
-4. task/update log if Cowork or background work was involved
+4. task/update log if agent or background work was involved
+5. Contradictions: if two sources conflict, log both as open until you decide which is authoritative (from Ritam)
 
 Capture:
 
@@ -140,7 +142,7 @@ what happened, what source was wrong or stale, what we repaired, and what rule p
 
 ### Context / Memory Drift
 
-Use the current `RUNNING-DOCUMENT.md` as authority. Ask Claude to separate current project state from memory or prior chat context.
+Use the current `RUNNING-DOCUMENT.md` as authority. Ask the AI to separate current project state from memory or prior chat context.
 
 ### Numerical Drift
 
@@ -153,6 +155,8 @@ Identify the active canonical file. Archive or mark old versions. Update Files I
 ### Governance / Boundary Violation
 
 Re-read active rules. Add a new rule if the same boundary could be crossed again.
+
+Agents can now take real actions, so keep one standing rule: the AI must get your explicit approval before it sends, deletes, publishes, or spends anything.
 
 ### Tool / Connector Drift
 
@@ -179,7 +183,7 @@ Name the contaminated assumption. Re-anchor the session in the correct project, 
 
 ## Warning Signs — Catch Drift Early
 
-Stop before full failure when Claude:
+Stop before full failure when the AI:
 
 - uses numbers not in the canonical source
 - references a superseded decision
@@ -199,9 +203,9 @@ Stop before full failure when Claude:
 1. Keep `RUNNING-DOCUMENT.md` current.
 2. Keep `CANONICAL-NUMBERS.md` authoritative.
 3. Mark files Active / Draft / Deprecated.
-4. Reconcile Cowork or scheduled-task outputs.
+4. Reconcile agent or scheduled-task outputs.
 5. Archive rather than delete.
-6. Ask Claude what source it used when stakes are high.
+6. Ask the AI what source it used when stakes are high.
 7. Use Truth Check when agreement feels too easy.
 
 ---
