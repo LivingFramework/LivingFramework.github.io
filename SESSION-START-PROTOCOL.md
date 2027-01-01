@@ -1,12 +1,12 @@
 # Session Start Protocol
 
-> A context check for Claude/Cowork sessions. Use it to confirm Claude is working from the right project state before important work begins.
+> A context check for AI/agent sessions. Use it to confirm the AI is working from the right project state before important work begins.
 
 The old version of session start was simple: paste or load the Running Document every time.
 
-Modern Claude workflows are more varied. Claude may already have access to project files, uploaded documents, memory, connectors, local folders, or Cowork task outputs.
+Modern AI workflows are more varied. The AI may already have access to project files, uploaded documents, memory, connectors, local folders, or agent task outputs.
 
-That is useful, but it creates a new risk: Claude may have access to context without knowing which context is current and authoritative.
+That is useful, but it creates a new risk: the AI may have access to context without knowing which context is current and authoritative.
 
 This protocol solves that.
 
@@ -16,11 +16,11 @@ This protocol solves that.
 
 The question is no longer only:
 
-> Did Claude receive context?
+> Did the AI receive context?
 
 The better question is:
 
-> Is Claude using the current authoritative context?
+> Is the AI using the current authoritative context?
 
 Before important work, verify:
 
@@ -30,7 +30,7 @@ Before important work, verify:
 - current numbers
 - open decisions
 - stale or conflicting context
-- background updates from Cowork or scheduled tasks
+- background updates from an agent or scheduled tasks
 
 ---
 
@@ -47,7 +47,7 @@ Before we begin, confirm:
 4. any context that seems stale or unclear
 ```
 
-If Claude cannot access the file, paste or attach it.
+If the AI cannot access the file, paste or attach it.
 
 ---
 
@@ -101,11 +101,11 @@ When beginning something new:
 
 ```text
 We are starting a new project. Help me choose the lightest governance level needed:
-Level 0 native Claude only
+Level 0 native AI only
 Level 1 Running Document
 Level 2 add numbers and failure recovery
 Level 3 add partnership/truth rules
-Level 4 add Cowork/file workflow governance
+Level 4 add agent/file workflow governance
 ```
 
 ### Step 2 — Define the project
@@ -114,7 +114,7 @@ Level 4 add Cowork/file workflow governance
 Here is what we are building: [DESCRIPTION]
 Success looks like: [DEFINITION]
 Constraints: [CONSTRAINTS]
-My role vs Claude's role: [DIVISION]
+My role vs the AI's role: [DIVISION]
 Risks if this goes wrong: [LOW / MEDIUM / HIGH]
 ```
 
@@ -147,13 +147,13 @@ This is especially important for market, legal, pricing, scheduling, software, r
 
 ---
 
-## Cowork / Agentic Workflow Start
+## Agent / Agentic Workflow Start
 
-Use this when Cowork, scheduled tasks, or file-editing agents have been active:
+Use this when an agent, scheduled tasks, or file-editing agents have been active:
 
 ```text
 Before we begin, reconcile background work.
-Check task/update logs such as Claude_Session_Updates.md if available.
+Check task/update logs such as Agent_Session_Updates.md if available.
 Tell me:
 1. what changed since the last live session
 2. which files were created or modified
@@ -167,7 +167,7 @@ Agentic work must be reconciled. Otherwise background progress becomes parallel 
 
 ## Red Flags at Session Start
 
-Stop and reset if Claude:
+Stop and reset if the AI:
 
 - cannot identify the current goal
 - uses numbers not in `CANONICAL-NUMBERS.md`
@@ -175,7 +175,7 @@ Stop and reset if Claude:
 - relies on memory instead of the current file
 - cannot identify the authoritative version
 - contradicts `RUNNING-DOCUMENT.md`
-- ignores files modified by Cowork or background tasks
+- ignores files modified by an agent or background tasks
 - seems too agreeable when risk or uncertainty is present
 
 **Reset prompt:**
@@ -204,7 +204,7 @@ Update RUNNING-DOCUMENT.md with:
 - anything that must be checked next session
 ```
 
-For Cowork or file-editing workflows, also ask:
+For agent or file-editing workflows, also ask:
 
 ```text
 List every file you created, edited, renamed, or relied on.
