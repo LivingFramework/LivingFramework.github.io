@@ -1,6 +1,6 @@
 # Example: Maya Chen — Freelance Strategy Consultant
 
-> Fully filled-in Cowork governance templates for a freelance consultant managing multiple client projects.
+> Fully filled-in AI/agent governance templates for a freelance consultant managing multiple client projects.
 
 ---
 
@@ -31,11 +31,11 @@
 
 **Codename discipline:** Real client names never appear in deliverable files. MERIDIAN, GREENPATH, VOLTA are used throughout. This is the primary failure prevention for Maya's work — one wrong name in a client document is a serious professional incident.
 
-**Numbers are always sourced:** CANONICAL-NUMBERS.md holds rates and budgets. When Claude needs a benchmark, it asks rather than invents. F-002 happened because this rule wasn't established yet.
+**Numbers are always sourced:** CANONICAL-NUMBERS.md holds rates and budgets. When the AI needs a benchmark, it asks rather than invents. F-002 happened because this rule wasn't established yet.
 
 **Failures are documented, not hidden:** The Corrections Log in RUNNING-DOCUMENT.md and the full entries in FAILURE-RECOVERY.md show exactly what went wrong, why, and what changed. This is what makes the collaboration improve over time.
 
-**Project switching is explicit:** The `/switch` command was created after F-001. Without it, Claude carried MERIDIAN context into GREENPATH work. With it, every project switch is a deliberate, confirmed action.
+**Project switching is explicit:** The `/switch` command was created after F-001. Without it, the AI carried MERIDIAN context into GREENPATH work. With it, every project switch is a deliberate, confirmed action.
 
 ---
 

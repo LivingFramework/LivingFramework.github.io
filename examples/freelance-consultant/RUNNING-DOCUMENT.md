@@ -1,6 +1,6 @@
 # Running Document — Maya Chen, Freelance Strategy Consultant
 
-> Claude's persistent memory for this collaboration. Read at the start of every session.
+> The AI's persistent memory for this collaboration. Read at the start of every session.
 > Last updated: 2025-05-12
 
 ---
@@ -9,7 +9,7 @@
 
 **Active.** Month 5. Operating under standard terms (see PARTNERSHIP-AGREEMENT.md).
 
-**Current trust level:** High. Claude is authorised to draft client deliverables without approval for structure and framing, but never for data, benchmarks, or specific claims — those require Maya's sign-off.
+**Current trust level:** High. The AI is authorised to draft client deliverables without approval for structure and framing, but never for data, benchmarks, or specific claims — those require Maya's sign-off.
 
 ---
 
@@ -28,7 +28,7 @@
 - Invoices by project milestone, not hourly
 - Does not share client names publicly; all deliverables use client codenames until signed off
 
-**Claude's role:** Research, structuring, drafting, calculation-checking. Maya holds all client relationships and final decisions.
+**The AI's role:** Research, structuring, drafting, calculation-checking. Maya holds all client relationships and final decisions.
 
 ---
 
@@ -66,7 +66,7 @@
 
 ---
 
-## Rules Claude Must Follow
+## Rules the AI Must Follow
 
 1. **CODENAME RULE — CRITICAL:** Never use real client names in deliverable drafts. Use codenames: MERIDIAN, GREENPATH, VOLTA. Maya will replace with real names before sending.
 
@@ -107,8 +107,8 @@
 
 | ID | Date | What Happened | Root Cause | Fix Applied |
 |----|------|---------------|------------|-------------|
-| F-001 | 2025-04-15 | Claude used "Meridian Software" as the client name in a GREENPATH deliverable header | I had mentioned MERIDIAN context earlier in the session; Claude carried it into the next task | Added CODENAME RULE to Rules section; established /switch command |
-| F-002 | 2025-05-03 | Claude cited "industry benchmark: 15% churn is typical for B2B SaaS" without a source | Reconstruction from training data — not verified | Added CLAIM HYGIENE rule; used actual Bessemer report figure with citation |
+| F-001 | 2025-04-15 | The AI used "Meridian Software" as the client name in a GREENPATH deliverable header | I had mentioned MERIDIAN context earlier in the session; the AI carried it into the next task | Added CODENAME RULE to Rules section; established /switch command |
+| F-002 | 2025-05-03 | The AI cited "industry benchmark: 15% churn is typical for B2B SaaS" without a source | Reconstruction from training data — not verified | Added CLAIM HYGIENE rule; used actual Bessemer report figure with citation |
 
 ---
 

@@ -20,7 +20,7 @@ Confirm you've loaded them. Tell me:
 Then wait for my instructions.
 ```
 
-This takes about 90 seconds. It ensures Claude has real context before touching anything.
+This takes about 90 seconds. It ensures the AI has real context before touching anything.
 
 ---
 
@@ -31,7 +31,7 @@ Read RUNNING-DOCUMENT.md. Tell me the project we're working on today
 and confirm you understand the codename rules before we start.
 ```
 
-Do not skip this entirely. Even the minimum catches the most common failure: Claude starting a session with no context and inventing plausible-but-wrong details.
+Do not skip this entirely. Even the minimum catches the most common failure: the AI starting a session with no context and inventing plausible-but-wrong details.
 
 ---
 
@@ -107,7 +107,7 @@ At the end of each session, use this to preserve continuity:
 
 ## Red Flags — Stop and Reset
 
-If at any point during a session Claude:
+If at any point during a session the AI:
 
 - Uses a client's real name in a deliverable → **stop, use reset prompt from FAILURE-RECOVERY.md**
 - Uses a number not in CANONICAL-NUMBERS.md → **stop, verify the number before continuing**
@@ -122,7 +122,7 @@ Tell me what you see. We diagnose from there."
 
 ---
 
-## Notes for Claude
+## Notes for the AI
 
 - Maya works Monday–Thursday. Sessions on Friday may be personal/admin, not client work.
 - "Send this" or "this goes to the client" means: run `/deliverable-review` first, confirm codenames are correct, confirm no unsourced figures, then present it as ready for Maya's final check.
