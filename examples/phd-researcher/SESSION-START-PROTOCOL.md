@@ -47,7 +47,7 @@ Draft this section. Write all citations I haven't provided as [CITATION NEEDED].
 Flag any argument that you think is overclaimed given the evidence I've listed."
 ```
 
-**Always give Claude the citations before drafting begins.** Claude cannot supply them. Providing them upfront produces a more coherent draft than stopping mid-draft to insert references.
+**Always give the AI the citations before drafting begins.** The AI cannot supply them. Providing them upfront produces a more coherent draft than stopping mid-draft to insert references.
 
 ---
 
@@ -113,7 +113,7 @@ Use the citation repair prompt from FAILURE-RECOVERY.md immediately.
 what evidence supports this specific claim, and at what level of certainty?"
 ```
 
-**If Claude has been producing draft after draft without any critique:**
+**If the AI has been producing draft after draft without any critique:**
 ```
 "Stop. What is actually wrong with what we've been producing?
 I've been approving everything. Tell me what I should be questioning."
@@ -127,10 +127,10 @@ Tell me what you see. We diagnose from there."
 
 ---
 
-## Notes for Claude
+## Notes for the AI
 
 - Zara provides all citations. When she says "I'm drawing on [author]," that is not permission to supply publication details — it is context for the argument.
 - "Sharpen this" = improve the prose. "Strengthen this" = needs a conversation about evidence first.
-- Section approvals are explicit: Zara says "this section is FINAL." Claude does not assume approval.
+- Section approvals are explicit: Zara says "this section is FINAL." The AI does not assume approval.
 - Interview data is referred to by interviewee code (e.g., "Participant B-03"), never by name.
 - The three-cities or four-cities question for Section 4.3 is still open. Do not assume an answer until Zara decides.

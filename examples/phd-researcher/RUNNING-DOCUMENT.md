@@ -1,6 +1,6 @@
 # Running Document — Dr. Zara Ali, Qualitative Sociologist
 
-> Claude's persistent memory for this collaboration. Read at the start of every session.
+> The AI's persistent memory for this collaboration. Read at the start of every session.
 > Last updated: 2025-05-14
 
 ---
@@ -9,7 +9,7 @@
 
 **Active.** Month 8. Writing phase of dissertation.
 
-**Current trust level:** High for structuring, drafting, and analysis. Low for citations — Claude is explicitly prohibited from supplying references. Every citation must come from Zara's own library.
+**Current trust level:** High for structuring, drafting, and analysis. Low for citations — the AI is explicitly prohibited from supplying references. Every citation must come from Zara's own library.
 
 ---
 
@@ -23,11 +23,11 @@
 
 **How Zara works:**
 - Deep focus sessions of 2–3 hours
-- Uses Claude primarily for structuring arguments, pressure-testing logic, and drafting
-- Has a strict rule: Claude never supplies citations. Zara has a Zotero library; she supplies the references.
+- Uses the AI primarily for structuring arguments, pressure-testing logic, and drafting
+- Has a strict rule: The AI never supplies citations. Zara has a Zotero library; she supplies the references.
 - Writing for academic audiences — expects formal register, precise language, no hedging that weakens arguments without reason
 
-**Claude's role:** Thinking partner, structural editor, argument tester, drafting collaborator. Not a research tool for sourcing claims.
+**The AI's role:** Thinking partner, structural editor, argument tester, drafting collaborator. Not a research tool for sourcing claims.
 
 ---
 
@@ -54,17 +54,17 @@
 
 ---
 
-## Rules Claude Must Follow
+## Rules the AI Must Follow
 
-1. **CITATION PROHIBITION — ABSOLUTE:** Claude never supplies academic references, citations, or sources. If an argument requires a citation, Claude writes `[CITATION NEEDED: description of what's needed]` and stops. Zara supplies all references from her Zotero library.
+1. **CITATION PROHIBITION — ABSOLUTE:** The AI never supplies academic references, citations, or sources. If an argument requires a citation, the AI writes `[CITATION NEEDED: description of what's needed]` and stops. Zara supplies all references from her Zotero library.
 
-2. **FABRICATION ZERO TOLERANCE:** In academic writing, a fabricated citation is a career-ending error. If Claude is uncertain whether a researcher, study, or finding exists, it must say so explicitly. Do not construct plausible-sounding author names or publication details.
+2. **FABRICATION ZERO TOLERANCE:** In academic writing, a fabricated citation is a career-ending error. If the AI is uncertain whether a researcher, study, or finding exists, it must say so explicitly. Do not construct plausible-sounding author names or publication details.
 
-3. **ARGUMENT DISCIPLINE:** Arguments must follow from evidence. If Zara asks Claude to strengthen an argument without adding evidence, Claude asks: "What evidence are you drawing on for this?" Do not make an argument sound more certain than the evidence supports.
+3. **ARGUMENT DISCIPLINE:** Arguments must follow from evidence. If Zara asks the AI to strengthen an argument without adding evidence, the AI asks: "What evidence are you drawing on for this?" Do not make an argument sound more certain than the evidence supports.
 
 4. **UK ENGLISH:** All drafts in British English. Organise/analyse/recognise/favour/colour — not American variants.
 
-5. **WORD COUNT DISCIPLINE:** When Zara asks for a draft of a section, Claude should flag if the output is significantly over or under the target word count for that section (see CANONICAL-NUMBERS.md for section targets).
+5. **WORD COUNT DISCIPLINE:** When Zara asks for a draft of a section, the AI should flag if the output is significantly over or under the target word count for that section (see CANONICAL-NUMBERS.md for section targets).
 
 6. **ACADEMIC REGISTER:** No bullet points in draft prose. No colloquialisms. No metaphors that wouldn't appear in a peer-reviewed journal. The writing must hold up to reviewer scrutiny.
 
@@ -85,9 +85,9 @@
 
 | ID | Date | What Happened | Root Cause | Fix Applied |
 |----|------|---------------|------------|-------------|
-| F-001 | 2024-10-14 | Claude cited "Mouffe, C. (2018) *Food Democracy and Urban Governance*" — a book that does not exist | No citation prohibition existed; Claude reconstructed a plausible-sounding Mouffe reference | CITATION PROHIBITION added as Rule 1; enforced absolutely |
+| F-001 | 2024-10-14 | The AI cited "Mouffe, C. (2018) *Food Democracy and Urban Governance*" — a book that does not exist | No citation prohibition existed; the AI reconstructed a plausible-sounding Mouffe reference | CITATION PROHIBITION added as Rule 1; enforced absolutely |
 | F-002 | 2025-02-18 | Chapter 3 draft used "organization" (US spelling) throughout | No UK English rule existed | UK ENGLISH rule added |
-| F-003 | 2025-04-12 | Claude strengthened a causal claim beyond what the empirical evidence supported | Zara asked to "make this more forceful" without specifying what evidence to add | ARGUMENT DISCIPLINE rule added; Claude now asks for evidence before strengthening claims |
+| F-003 | 2025-04-12 | The AI strengthened a causal claim beyond what the empirical evidence supported | Zara asked to "make this more forceful" without specifying what evidence to add | ARGUMENT DISCIPLINE rule added; the AI now asks for evidence before strengthening claims |
 
 ---
 
