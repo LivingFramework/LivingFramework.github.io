@@ -1,7 +1,7 @@
 # Canonical Numbers — Maya Chen
 
 > The single source of numeric truth for this collaboration.
-> Claude references this file before using any figure. If a number is not here, Claude asks.
+> The AI references this file before using any figure. If a number is not here, the AI asks.
 > Last updated: 2025-05-12
 
 ---
@@ -86,7 +86,7 @@
 
 ---
 
-## Claude's Rule
+## The AI's Rule
 
 Before using any number in a calculation, estimate, or deliverable: check this file.
 

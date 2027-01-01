@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Cowork Governance Setup
+ * AI/Agent Governance Setup
  *
  * Generates a pre-filled 00-governance/ folder with all seven
- * Cowork governance templates ready to use.
+ * governance templates ready to use.
  *
  * Run from the LivingFramework.github.io repo root:
  *
@@ -44,11 +44,11 @@ function write(dest, text) {
 async function main() {
   console.log('');
   console.log('╔══════════════════════════════════════════╗');
-  console.log('║      Cowork Governance Setup             ║');
+  console.log('║      AI/Agent Governance Setup           ║');
   console.log('╚══════════════════════════════════════════╝');
   console.log('');
   console.log('Generates your 00-governance/ folder with all seven');
-  console.log('Cowork templates pre-filled and ready to use.');
+  console.log('governance templates pre-filled and ready to use.');
   console.log('');
 
   // ── Questions ─────────────────────────────────────────────────────────────
@@ -60,38 +60,18 @@ async function main() {
   }
 
   const role = await ask('2. What you do (one sentence)          : ');
-  const project = await ask('3. Main project you\'ll work on with Claude: ');
+  const project = await ask('3. Main project you\'ll work on with the AI: ');
   const goal  = await ask('4. What does success look like?       : ');
 
-  console.log('');
-  console.log('Where should the folder be created?');
-  console.log('  1  Current directory  (creates ./' + (project ? slugify(project) : 'my-cowork') + '/)');
-  console.log('  2  My Claude folder   (creates in ~/OneDrive/Desktop/Claude/ or ~/Claude/)');
-  console.log('');
-  const locChoice = await ask('Location (1 or 2, default 1): ');
   rl.close();
 
   // ── Paths ──────────────────────────────────────────────────────────────────
   const date      = today();
   const repoRoot  = path.resolve(__dirname, '..');
-  const slug      = slugify(project || 'my-cowork');
+  const slug      = slugify(project || 'my-project');
 
-  let baseDir;
-  if (locChoice === '2') {
-    // Try common Claude folder locations
-    const candidates = [
-      path.join(process.env.USERPROFILE || process.env.HOME || '', 'OneDrive', 'Desktop', 'Claude'),
-      path.join(process.env.USERPROFILE || process.env.HOME || '', 'Desktop', 'Claude'),
-      path.join(process.env.HOME || '', 'Claude'),
-    ];
-    const found = candidates.find(c => fs.existsSync(c));
-    baseDir = found ? path.join(found, slug) : path.join(process.cwd(), slug);
-    if (!found) {
-      console.log('\n  ⚠  Could not locate your Claude folder — creating in current directory instead.');
-    }
-  } else {
-    baseDir = path.join(process.cwd(), slug);
-  }
+  // Create the project in the current directory (works with any AI)
+  const baseDir = path.join(process.cwd(), slug);
 
   if (fs.existsSync(baseDir)) {
     console.log(`\n⚠  Folder "${slug}" already exists at ${baseDir}`);
@@ -140,7 +120,7 @@ async function main() {
   ];
 
   const descriptions = {
-    'RUNNING-DOCUMENT.md':       'Claude\'s memory across sessions (personalised)',
+    'RUNNING-DOCUMENT.md':       'The AI\'s memory across sessions (personalised)',
     'PARTNERSHIP-AGREEMENT.md':  'Your operating agreement (personalised)',
     'TRUTH-PROTOCOL.md':         'Anti-sycophancy rules',
     'SESSION-START-PROTOCOL.md': 'How to start every session',
@@ -182,7 +162,7 @@ async function main() {
   const relPath = path.relative(process.cwd(), baseDir);
   console.log('');
   console.log('──────────────────────────────────────────────────────');
-  console.log('Done. Your Cowork governance folder is ready.');
+  console.log('Done. Your governance folder is ready.');
   console.log('');
   console.log('NEXT STEPS:');
   console.log('');
@@ -190,10 +170,10 @@ async function main() {
   console.log('     Fill in the sections still marked with [...]');
   console.log('     Especially: Rules, Active Projects, and Canonical Numbers.');
   console.log('');
-  console.log('  2. Copy the 00-governance/ folder into your Claude folder');
-  console.log('     (if you didn\'t already create it there).');
+  console.log('  2. Give your AI access to the 00-governance/ files');
+  console.log('     (project files, upload, or shared folder: see SETUP-GUIDE.md).');
   console.log('');
-  console.log('  3. Start your first Cowork session with this prompt:');
+  console.log('  3. Start your first AI session with this prompt:');
   console.log('');
   console.log('     "Read RUNNING-DOCUMENT.md and PARTNERSHIP-AGREEMENT.md');
   console.log('      before we begin. Confirm you\'ve loaded them and tell me');
@@ -206,20 +186,20 @@ async function main() {
 }
 
 function makeReadme(name, project, goal, date, slug) {
-  const projectTitle = project || 'My Cowork Project';
+  const projectTitle = project || 'My AI Project';
   const ownerLine    = name    ? `**Owner:** ${name}  \n` : '';
   const goalBlock    = goal    ? `\n> ${goal}\n` : '';
 
   return `# ${projectTitle}
 
 ${ownerLine}**Created:** ${date}  
-**Framework:** Cowork Governance Templates
+**Framework:** AI/Agent Governance Templates
 ${goalBlock}
 ---
 
 ## Start Every Session
 
-Paste this into Cowork before doing anything else:
+Paste this into your AI before doing anything else:
 
 \`\`\`
 Read RUNNING-DOCUMENT.md and CANONICAL-NUMBERS.md before we begin.
@@ -236,12 +216,12 @@ Then wait for my instructions.
 
 | File | Purpose |
 |------|---------|
-| \`00-governance/RUNNING-DOCUMENT.md\` | Claude's memory — read at every session start |
+| \`00-governance/RUNNING-DOCUMENT.md\` | The AI's memory — read at every session start |
 | \`00-governance/PARTNERSHIP-AGREEMENT.md\` | How this collaboration works |
-| \`00-governance/TRUTH-PROTOCOL.md\` | Rules that prevent Claude from telling you what you want to hear |
+| \`00-governance/TRUTH-PROTOCOL.md\` | Rules that prevent the AI from telling you what you want to hear |
 | \`00-governance/SESSION-START-PROTOCOL.md\` | Exact prompts for every session type |
 | \`00-governance/FAILURE-RECOVERY.md\` | What to do when things break (SDRN: Stop → Diagnose → Rollback → Note) |
-| \`00-governance/CANONICAL-NUMBERS.md\` | Every number that matters lives here — Claude never guesses |
+| \`00-governance/CANONICAL-NUMBERS.md\` | Every number that matters lives here — the AI never guesses |
 | \`00-governance/FOLDER-STRUCTURE.md\` | How this folder is organised and why |
 
 ---
@@ -250,8 +230,8 @@ Then wait for my instructions.
 
 \`\`\`
 ${slug}/
-├── 00-governance/      ← Claude reads this first, every session
-├── 01-inputs/          ← Source material (read-only for Claude)
+├── 00-governance/      ← The AI reads this first, every session
+├── 01-inputs/          ← Source material (read-only for the AI)
 ├── 02-working/         ← Active work in progress
 ├── 03-outputs/         ← Finished work (drafts/ and final/)
 └── 04-archive/         ← Deprecated files — never delete, archive here
@@ -264,7 +244,7 @@ ${slug}/
 Open \`00-governance/RUNNING-DOCUMENT.md\` and complete:
 
 - **Active Projects** — what you're actually working on right now
-- **Rules** — any rules Claude must follow (add these as you discover what needs protecting)
+- **Rules** — any rules the AI must follow (add these as you discover what needs protecting)
 - **Next Session** — where to resume
 
 Open \`00-governance/CANONICAL-NUMBERS.md\` and add any numbers that matter to your work.
@@ -279,7 +259,7 @@ See \`00-governance/FAILURE-RECOVERY.md\` for the full repair sequence and failu
 
 ---
 
-*Generated by Cowork Governance Setup · [livingframework.github.io](https://livingframework.github.io/)*
+*Generated by AI/Agent Governance Setup · [livingframework.github.io](https://livingframework.github.io/)*
 `;
 }
 

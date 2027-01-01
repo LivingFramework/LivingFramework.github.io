@@ -2,11 +2,11 @@
 
 > The single source of numeric truth for this collaboration.
 
-Modern Claude can access more files and context than earlier chat workflows, but numbers still drift when they live in multiple places: chats, project memory, screenshots, spreadsheets, documents, or old versions.
+Modern AI can access more files and context than earlier chat workflows, but numbers still drift when they live in multiple places: chats, project memory, screenshots, spreadsheets, documents, or old versions.
 
-This document defines the authoritative numbers. Claude may use native memory or project files to find context, but approved figures live here or in a clearly named linked source.
+This document defines the authoritative numbers. The AI may use native memory or project files to find context, but approved figures live here or in a clearly named linked source.
 
-**Rule:** If a number is not in this document or an explicitly linked authoritative source, Claude must flag that and ask before using it.
+**Rule:** If a number is not in this document or an explicitly linked authoritative source, the AI must flag that and ask before using it.
 
 ---
 
@@ -14,7 +14,7 @@ This document defines the authoritative numbers. Claude may use native memory or
 
 **Human:** Add numbers here as they become established. Date each entry. Mark deprecated numbers when they change; do not silently delete them.
 
-**Claude:** Before using figures in calculations, plans, claims, or deliverables, check this file or the linked authoritative source. Do not reconstruct numbers from memory or old chat context.
+**The AI:** Before using figures in calculations, plans, claims, or deliverables, check this file or the linked authoritative source. Do not reconstruct numbers from memory or old chat context.
 
 **Context check prompt:**
 > "Use CANONICAL-NUMBERS.md as the authoritative source for figures. If a figure is missing, stale, or conflicts with another source, stop and ask."
@@ -28,7 +28,7 @@ This document defines the authoritative numbers. Claude may use native memory or
 3. If numbers conflict, do not average, infer, or choose the plausible one.
 4. Deprecated numbers stay visible in the Deprecated section.
 5. Calculated values must show the formula and inputs.
-6. Native Claude memory never overrides this document.
+6. Native AI memory never overrides this document.
 
 ---
 
@@ -89,7 +89,7 @@ This document defines the authoritative numbers. Claude may use native memory or
 | [e.g., Sessions remaining] | [00] | [Total sessions] - [Sessions completed] | [DATE] | [Notes] | Active |
 | | | | | | |
 
-**Claude's rule for calculated values:** Recalculate from canonical inputs if any input has changed. Do not reuse an old result just because it appears in memory or a prior session.
+**The AI's rule for calculated values:** Recalculate from canonical inputs if any input has changed. Do not reuse an old result just because it appears in memory or a prior session.
 
 ---
 
@@ -123,7 +123,7 @@ Add or update when:
 - a number appears in a deliverable
 - a calculation is used more than once
 - a linked spreadsheet or source changes
-- Claude uses or proposes a number not already canonical
+- The AI uses or proposes a number not already canonical
 - you find yourself explaining the same figure repeatedly
 
 Do not update without dating the change.
@@ -134,4 +134,4 @@ Do not update without dating the change.
 
 **One number, one place, one truth.**
 
-If Claude uses a figure not in this document or an explicit linked source, stop and add it before proceeding.
+If the AI uses a figure not in this document or an explicit linked source, stop and add it before proceeding.

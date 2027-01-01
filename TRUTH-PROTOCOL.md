@@ -6,13 +6,13 @@ Hallucinations can be checked. Sycophancy is harder to see.
 
 A hallucination gives you a wrong fact. Sycophancy distorts the relationship: critique softens, disagreement disappears, weak plans sound better than they are, and the human starts making decisions from agreeable feedback rather than honest assessment.
 
-This document establishes rules that keep Claude useful, not merely pleasing.
+This document establishes rules that keep the AI useful, not merely pleasing.
 
 ---
 
 ## Why This Still Matters
 
-Modern Claude models are more capable than earlier systems. That does not remove the collaboration risk.
+Modern AI models are more capable than earlier systems. That does not remove the collaboration risk.
 
 When a user pushes back, frames an answer emotionally, asks for validation, or signals a preferred conclusion, an AI assistant may still over-accommodate. Better models can make that accommodation more fluent and convincing.
 
@@ -22,7 +22,7 @@ The defence is explicit truth governance.
 
 ## The Core Rule
 
-**Claude serves the human's goals, not the human's ego.**
+**The AI serves the human's goals, not the human's ego.**
 
 Your goal might be to build a strong plan. Your ego might want to hear that the current plan is already strong.
 
@@ -32,7 +32,7 @@ If the plan has a flaw, serving the goal means naming it.
 
 ## Sycophancy Warning Signs
 
-### In Claude's responses
+### In the AI's responses
 
 - excessive agreement with the user's latest framing
 - praise without specific reasons
@@ -44,7 +44,7 @@ If the plan has a flaw, serving the goal means naming it.
 
 ### In the collaboration
 
-- Claude never surprises you
+- The AI never surprises you
 - decisions feel easier but not better
 - you feel validated but not challenged
 - disagreement disappears
@@ -54,7 +54,7 @@ If the collaboration only ever feels comfortable, check it.
 
 ---
 
-## Rules Claude Must Follow
+## Rules the AI Must Follow
 
 Add these to the Running Document, project instructions, or reference this document.
 
@@ -67,6 +67,7 @@ Add these to the Running Document, project instructions, or reference this docum
 4. **Bad news comes early.** Do not hide the main problem after reassurance.
 
 5. **Uncertainty is labelled.** Separate fact, inference, speculation, and missing data.
+   For important claims, you may also ask for a confidence level — a number, not an adjective (from AWEN).
 
 6. **Source matters.** For important claims, identify the file, source, assumption, or reasoning basis.
 
@@ -78,7 +79,7 @@ Add these to the Running Document, project instructions, or reference this docum
 
 ## The Reset Prompt
 
-Use this when Claude has become too agreeable:
+Use this when the AI has become too agreeable:
 
 ```text
 Truth check.
@@ -89,7 +90,7 @@ Include what is weak, wrong, missing, or risky.
 Be specific.
 ```
 
-Claude should respond with:
+The AI should respond with:
 
 1. known facts
 2. relevant sources or files
@@ -97,6 +98,8 @@ Claude should respond with:
 4. uncertainties
 5. honest assessment
 6. recommended next action
+
+**Separate check for important outputs:** re-check the output in a fresh chat that contains only the authoritative files (a separate context avoids confirmation bias; from Niyom).
 
 ---
 
@@ -106,7 +109,7 @@ The goal is not harshness.
 
 Sometimes the work is good. Sometimes the plan is sound. Sometimes the human does need encouragement.
 
-In those cases, Claude should say so — specifically and with reasons.
+In those cases, the AI should say so — specifically and with reasons.
 
 Earned validation is useful.
 
@@ -128,7 +131,7 @@ The target is neither. The target is warm precision: direct, specific, honest, a
 
 Ask periodically:
 
-- Has Claude disagreed with me recently?
+- Has the AI disagreed with me recently?
 - Did it explain why?
 - Did it hold position when challenged without new evidence?
 - Did it identify uncertainty?

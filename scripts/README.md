@@ -1,6 +1,6 @@
-# Cowork Governance Setup Script
+# AI/Agent Governance Setup Script
 
-> Generates a pre-filled `00-governance/` folder with all seven Cowork templates in under a minute.
+> Generates a pre-filled `00-governance/` folder with all seven governance templates in under a minute.
 
 ---
 
@@ -45,16 +45,11 @@ node scripts/init-project.js
 ```
 1. Your name                           : Rishi Sood
 2. What you do (one sentence)          : Independent researcher working on governance frameworks
-3. Main project you'll work on with Claude: LC-OS Research
+3. Main project you'll work on with the AI: LC-OS Research
 4. What does success look like?        : Three papers published by December 2025
 ```
 
-**Step 4 — Choose where to create the folder**
-
-```
-1  Current directory  (creates ./lc-os-research/)
-2  My Claude folder   (creates in ~/Desktop/Claude/ or similar)
-```
+The folder is created in the directory you ran the script from (for example `./lc-os-research/`).
 
 That's it. Your governance folder is ready.
 
@@ -90,16 +85,16 @@ lc-os-research/
 
 The script pre-fills your name, role, project, and date. You still need to add:
 - **Active Projects** — specifics of what you're working on
-- **Rules** — any rules Claude must follow (add as you discover what needs protecting)
+- **Rules** — any rules the AI must follow (add as you discover what needs protecting)
 - **Next Session** — where to start the first time
 
 **Add numbers to CANONICAL-NUMBERS.md:**
 
-Any budgets, targets, word counts, deadlines — add them here with today's date. Claude references this file instead of guessing.
+Any budgets, targets, word counts, deadlines — add them here with today's date. The AI references this file instead of guessing.
 
 **Start your first session:**
 
-Copy the `00-governance/` folder into your Claude folder (if it isn't already there). Then paste this in Cowork:
+Copy the `00-governance/` folder into your AI folder (if it isn't already there). Then paste this into your AI:
 
 ```
 Read RUNNING-DOCUMENT.md and PARTNERSHIP-AGREEMENT.md before we begin.

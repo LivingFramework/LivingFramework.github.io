@@ -1,8 +1,8 @@
 # Folder Structure Guide
 
-> How to organise Claude/Cowork project files so an AI agent can navigate without guessing.
+> How to organise AI/agent project files so an AI agent can navigate without guessing.
 
-Use this guide for Level 4 workflows: Cowork, desktop file editing, scheduled tasks, autonomous work, or any setup where Claude can read, write, move, or create files.
+Use this guide for Level 4 workflows: agent file editing, desktop file editing, scheduled tasks, autonomous work, or any setup where the AI can read, write, move, or create files.
 
 For simple chat or project-file workflows, you may not need this full structure. Use the lightest structure that protects the work.
 
@@ -10,20 +10,20 @@ For simple chat or project-file workflows, you may not need this full structure.
 
 ## Why Folder Structure Still Matters
 
-Modern Claude workflows may involve project files, local folders, connectors, uploads, memory, and background actions.
+Modern AI workflows may involve project files, local folders, connectors, uploads, memory, and background actions.
 
 That creates power and risk.
 
 A capable AI working from the wrong file can create more damage than a weaker assistant asking for help. Folder structure makes authority visible.
 
-The key failure to prevent is file divergence: two versions exist, Claude edits the wrong one, and work compounds on a broken foundation.
+The key failure to prevent is file divergence: two versions exist, the AI edits the wrong one, and work compounds on a broken foundation.
 
 ---
 
-## Recommended Structure for Cowork / Agentic Work
+## Recommended Structure for Agent / Agentic Work
 
 ```text
-📁 Claude-Project/
+📁 AI-Project/
 │
 ├── 📁 00-governance/               ← Control layer. Read/check first.
 │   ├── RUNNING-DOCUMENT.md         ← Authoritative project state
@@ -33,7 +33,7 @@ The key failure to prevent is file divergence: two versions exist, Claude edits 
 │   ├── SESSION-START-PROTOCOL.md   ← Context check prompts
 │   └── FAILURE-RECOVERY.md         ← Repair protocol
 │
-├── 📁 01-inputs/                   ← Raw materials. Claude reads, does not overwrite.
+├── 📁 01-inputs/                   ← Raw materials. The AI reads, does not overwrite.
 │   ├── papers/
 │   ├── data/
 │   └── uploads/
@@ -52,7 +52,7 @@ The key failure to prevent is file divergence: two versions exist, Claude edits 
 │   ├── DEPRECATED-[filename]
 │   └── SUPERSEDED-[YYYY-MM-DD]-[filename]
 │
-└── Claude_Session_Updates.md       ← Optional Cowork/background task log
+└── Agent_Session_Updates.md        ← Optional agent/background task log
 ```
 
 ---
@@ -61,9 +61,9 @@ The key failure to prevent is file divergence: two versions exist, Claude edits 
 
 `00-governance/` is the control layer.
 
-It contains files that define how Claude should work, what is authoritative, and how to repair failure.
+It contains files that define how the AI should work, what is authoritative, and how to repair failure.
 
-**Rule:** Before important work, Claude should confirm it is using the current governance files.
+**Rule:** Before important work, the AI should confirm it is using the current governance files.
 
 Do not use this folder as scratch space. Governance files should be stable and easy to review.
 
@@ -73,9 +73,9 @@ Do not use this folder as scratch space. Governance files should be stable and e
 
 `01-inputs/` contains source material: research papers, reference documents, data exports, uploads, screenshots, PDFs, or source files.
 
-Claude may read these, but should not overwrite them.
+The AI may read these, but should not overwrite them.
 
-If Claude generates a cleaned or transformed version, put that in `02-working/` or `03-outputs/`, not here.
+If the AI generates a cleaned or transformed version, put that in `02-working/` or `03-outputs/`, not here.
 
 ---
 
@@ -145,7 +145,7 @@ For every important domain, there should be exactly one active authoritative sou
 
 Not one main file and one recent backup.
 
-Not one file Claude usually uses.
+Not one file the AI usually uses.
 
 One active source.
 
@@ -153,23 +153,23 @@ When a new version becomes authoritative:
 
 1. mark or move the old file to archive
 2. update Files In Play in `RUNNING-DOCUMENT.md`
-3. tell Claude which file is authoritative
+3. tell the AI which file is authoritative
 4. confirm no background task is still using the old file
 
 ---
 
-## Cowork / Background Task Log
+## Agent / Background Task Log
 
-If Cowork or scheduled tasks can work between live sessions, use a task/update file such as:
+If an agent or scheduled tasks can work between live sessions, use a task/update file such as:
 
 ```text
-Claude_Session_Updates.md
+Agent_Session_Updates.md
 ```
 
 At the start of a live session:
 
 ```text
-Check Claude_Session_Updates.md for changes since our last live session.
+Check Agent_Session_Updates.md for changes since our last live session.
 Summarise what changed, which files were affected, and what needs human review.
 ```
 
@@ -187,9 +187,9 @@ If folders become the work, simplify.
 
 Pick one canonical version. Archive the other.
 
-### Claude edits inputs
+### The AI edits inputs
 
-Inputs should remain original. Claude's transformed work belongs in working or outputs.
+Inputs should remain original. The AI's transformed work belongs in working or outputs.
 
 ### Governance files used as scratch space
 
@@ -197,24 +197,24 @@ Keep governance files clean. Put exploratory work elsewhere.
 
 ### Background work not reconciled
 
-If Cowork changed files while you were away, begin by reviewing those changes.
+If an agent changed files while you were away, begin by reviewing those changes.
 
 ### Running Document not updated after file moves
 
-If Claude does not know which file changed, it may use the old one.
+If the AI does not know which file changed, it may use the old one.
 
 ---
 
 ## Starting From Scratch
 
-For a serious Cowork/file workflow:
+For a serious agent/file workflow:
 
 1. Create the five folders.
 2. Put core governance files in `00-governance/`.
 3. Fill in `RUNNING-DOCUMENT.md`.
 4. Add `CANONICAL-NUMBERS.md` if numbers matter.
 5. Create your first project folder in `02-working/`.
-6. Add `Claude_Session_Updates.md` only if background work is running.
+6. Add `Agent_Session_Updates.md` only if background work is running.
 
 Everything else can wait until the problem it solves becomes real.
 
@@ -224,4 +224,4 @@ Everything else can wait until the problem it solves becomes real.
 
 The goal is not a perfect folder structure.
 
-The goal is a structure Claude can navigate without guessing, and a human can audit without panic.
+The goal is a structure the AI can navigate without guessing, and a human can audit without panic.

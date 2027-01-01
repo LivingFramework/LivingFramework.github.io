@@ -1,4 +1,4 @@
-# Folder Structure — Maya Chen's Cowork Setup
+# Folder Structure — Maya Chen's Agent Setup
 
 > Maya's actual folder organisation, documented for reference and handoff.
 
@@ -7,17 +7,17 @@
 ## Maya's Active Folder Structure
 
 ```
-📁 Claude/                              ← Maya's main Cowork folder
+📁 AI/                                  ← Maya's main agent folder
 │
 ├── 📁 00-governance/                   ← Read first every session
 │   ├── RUNNING-DOCUMENT.md             ← Active memory (read at session start)
-│   ├── PARTNERSHIP-AGREEMENT.md        ← Operating contract with Claude
+│   ├── PARTNERSHIP-AGREEMENT.md        ← Operating contract with the AI
 │   ├── TRUTH-PROTOCOL.md              ← Anti-sycophancy rules (consulting context)
 │   ├── SESSION-START-PROTOCOL.md      ← Session prompts library
 │   ├── FAILURE-RECOVERY.md            ← Failure log + repair procedures
 │   └── CANONICAL-NUMBERS.md           ← All rates, budgets, deadlines
 │
-├── 📁 01-inputs/                       ← Source material. Claude reads, never writes.
+├── 📁 01-inputs/                       ← Source material. The AI reads, never writes.
 │   ├── papers/                         ← Industry reports, research
 │   │   ├── Bessemer-State-of-Cloud-2024.pdf
 │   │   └── SaaS-Benchmarks-ChurnZero-2024.pdf
@@ -53,7 +53,7 @@
 │   ├── DEPRECATED-VOLTA-GTM-ExecutionPlan-v1-DRAFT.md
 │   └── OLD-GREENPATH-InterviewCodes-v1.md
 │
-└── Claude_Session_Updates.md          ← Scheduled task companion file
+└── Agent_Session_Updates.md           ← Scheduled task companion file
 ```
 
 ---
@@ -77,7 +77,7 @@ Examples:
 
 ## How Maya Uses the Archive
 
-The archive is not a cleanup task — it is insurance. When F-001 happened (Claude used the wrong client name in a deliverable), the rollback required going back to a clean version. That version existed because Maya had archived the draft rather than deleting it.
+The archive is not a cleanup task — it is insurance. When F-001 happened (the AI used the wrong client name in a deliverable), the rollback required going back to a clean version. That version existed because Maya had archived the draft rather than deleting it.
 
 The archive has prevented scope loss on two occasions. Never delete; always archive.
 
