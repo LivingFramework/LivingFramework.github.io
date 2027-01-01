@@ -1,14 +1,15 @@
 # AI/Agent Governance Setup Script
 
-> Generates a pre-filled `00-governance/` folder with all seven governance templates in under a minute.
+> Generates a pre-filled `00-governance/` folder with either the 4 core starter templates or the full set (4 core + 4 optional + `AGENTS.md`) in under a minute.
 
 ---
 
 ## What It Does
 
-Asks you four questions. Creates a complete governance folder with:
+Asks you five questions. Creates a governance folder with:
 
-- All 7 templates copied and pre-filled with your name, role, project, and date
+- **Starter mode (default):** the 4 core templates (`RUNNING-DOCUMENT.md`, `CANONICAL-NUMBERS.md`, `TRUTH-PROTOCOL.md`, `FAILURE-RECOVERY.md`) pre-filled with your name, role, project, and date
+- **Full mode:** the 4 core templates + the 4 optional templates from `optional/` + `AGENTS.md` at the project root
 - Full folder structure: `00-governance/`, `01-inputs/`, `02-working/`, `03-outputs/`, `04-archive/`
 - A `README.md` with your session start prompt ready to use
 
@@ -40,13 +41,14 @@ On Mac: open Terminal, then `cd` to the folder
 node scripts/init-project.js
 ```
 
-**Step 3 — Answer four questions**
+**Step 3 — Answer five questions**
 
 ```
 1. Your name                           : Rishi Sood
 2. What you do (one sentence)          : Independent researcher working on governance frameworks
 3. Main project you'll work on with the AI: LC-OS Research
-4. What does success look like?        : Three papers published by December 2025
+4. What does success look like?        : Three papers published by December 2027
+5. Setup mode — 1 Starter (4 core files) or 2 Full (4 core + 4 optional + AGENTS.md) [1]: 1
 ```
 
 The folder is created in the directory you ran the script from (for example `./lc-os-research/`).
@@ -57,17 +59,16 @@ That's it. Your governance folder is ready.
 
 ## What Gets Created
 
+**Starter mode (option 1, default):**
+
 ```
 lc-os-research/
 │
 ├── 00-governance/
-│   ├── RUNNING-DOCUMENT.md       ← Pre-filled with your name, role, project, date
-│   ├── PARTNERSHIP-AGREEMENT.md  ← Pre-filled with your name and date
-│   ├── TRUTH-PROTOCOL.md         ← Anti-sycophancy rules (standard)
-│   ├── SESSION-START-PROTOCOL.md ← Session prompts (standard)
-│   ├── FAILURE-RECOVERY.md       ← Repair protocol (standard)
-│   ├── CANONICAL-NUMBERS.md      ← Numbers sheet (date pre-filled)
-│   └── FOLDER-STRUCTURE.md       ← Folder guide (standard)
+│   ├── RUNNING-DOCUMENT.md       ← Authoritative project state (personalised)
+│   ├── CANONICAL-NUMBERS.md      ← Single source for all numbers (personalised)
+│   ├── TRUTH-PROTOCOL.md         ← Anti-sycophancy and evidence rules
+│   └── FAILURE-RECOVERY.md       ← What to do when things break
 │
 ├── 01-inputs/                    ← Source material
 ├── 02-working/lc-os-research/    ← Active work
@@ -76,6 +77,8 @@ lc-os-research/
 ├── 04-archive/
 └── README.md                     ← Your session start prompt
 ```
+
+**Full mode (option 2)** also adds `SESSION-START-PROTOCOL.md`, `PARTNERSHIP-AGREEMENT.md`, `ADOPTION_LEVELS.md`, and `FOLDER-STRUCTURE.md` inside `00-governance/`, plus `AGENTS.md` at the project root.
 
 ---
 
@@ -94,12 +97,15 @@ Any budgets, targets, word counts, deadlines — add them here with today's date
 
 **Start your first session:**
 
-Copy the `00-governance/` folder into your AI folder (if it isn't already there). Then paste this into your AI:
+Give your AI access to the `00-governance/` files (project files, upload, or shared folder: see [SETUP-GUIDE.md](../SETUP-GUIDE.md)). Then use this prompt:
 
 ```
-Read RUNNING-DOCUMENT.md and PARTNERSHIP-AGREEMENT.md before we begin.
-Confirm you've loaded them. Tell me what you see as the current project status.
-Then wait for my instructions.
+Use the current RUNNING-DOCUMENT.md as the authoritative project state.
+Before we begin, confirm:
+1. current goal
+2. active rules
+3. next action
+4. any context that seems stale or unclear
 ```
 
 ---

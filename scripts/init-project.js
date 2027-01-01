@@ -2,8 +2,8 @@
 /**
  * AI/Agent Governance Setup
  *
- * Generates a pre-filled 00-governance/ folder with all seven
- * governance templates ready to use.
+ * Generates a pre-filled 00-governance/ folder with either the 4 core
+ * starter templates or the full set (4 core + 4 optional + AGENTS.md).
  *
  * Run from the LivingFramework.github.io repo root:
  *
@@ -47,8 +47,8 @@ async function main() {
   console.log('║      AI/Agent Governance Setup           ║');
   console.log('╚══════════════════════════════════════════╝');
   console.log('');
-  console.log('Generates your 00-governance/ folder with all seven');
-  console.log('governance templates pre-filled and ready to use.');
+  console.log('Generates your 00-governance/ folder with either the');
+  console.log('4 core starter files or the full set (4 core + 4 optional + AGENTS.md).');
   console.log('');
 
   // ── Questions ─────────────────────────────────────────────────────────────
@@ -59,22 +59,25 @@ async function main() {
     return;
   }
 
-  const role = await ask('2. What you do (one sentence)          : ');
+  const role    = await ask('2. What you do (one sentence)          : ');
   const project = await ask('3. Main project you\'ll work on with the AI: ');
-  const goal  = await ask('4. What does success look like?       : ');
+  const goal    = await ask('4. What does success look like?       : ');
+  const modeAns = await ask('5. Setup mode — 1 Starter (4 core files) or 2 Full (4 core + 4 optional + AGENTS.md) [1]: ');
 
   rl.close();
 
+  const isFull = modeAns === '2';
+
   // ── Paths ──────────────────────────────────────────────────────────────────
-  const date      = today();
-  const repoRoot  = path.resolve(__dirname, '..');
-  const slug      = slugify(project || 'my-project');
+  const date     = today();
+  const repoRoot = path.resolve(__dirname, '..');
+  const slug     = slugify(project || 'my-project');
 
   // Create the project in the current directory (works with any AI)
   const baseDir = path.join(process.cwd(), slug);
 
   if (fs.existsSync(baseDir)) {
-    console.log(`\n⚠  Folder "${slug}" already exists at ${baseDir}`);
+    console.log('\n⚠  Folder "' + slug + '" already exists at ' + baseDir);
     console.log('   Rename or delete it, then run the script again.\n');
     return;
   }
@@ -93,7 +96,7 @@ async function main() {
 
   // ── Create folder structure ────────────────────────────────────────────────
   console.log('');
-  console.log(`Creating: ${baseDir}`);
+  console.log('Creating (' + (isFull ? 'Full' : 'Starter') + '): ' + baseDir);
   console.log('');
 
   const govDir     = path.join(baseDir, '00-governance');
@@ -108,37 +111,63 @@ async function main() {
     ensureDir(d);
   }
 
-  // ── Copy and fill the seven templates ────────────────────────────────────
-  const templates = [
-    ['RUNNING-DOCUMENT.md',       'RUNNING-DOCUMENT.md',       true],
-    ['PARTNERSHIP-AGREEMENT.md',  'PARTNERSHIP-AGREEMENT.md',  true],
-    ['TRUTH-PROTOCOL.md',         'TRUTH-PROTOCOL.md',         false],
-    ['SESSION-START-PROTOCOL.md', 'SESSION-START-PROTOCOL.md', false],
-    ['FAILURE-RECOVERY.md',       'FAILURE-RECOVERY.md',       false],
-    ['CANONICAL-NUMBERS.md',      'CANONICAL-NUMBERS.md',      true],
-    ['FOLDER-STRUCTURE.md',       'FOLDER-STRUCTURE.md',       false],
+  // ── Copy and fill templates ───────────────────────────────────────────────
+  const coreTemplates = [
+    ['RUNNING-DOCUMENT.md',  'RUNNING-DOCUMENT.md',  true],
+    ['CANONICAL-NUMBERS.md', 'CANONICAL-NUMBERS.md', true],
+    ['TRUTH-PROTOCOL.md',    'TRUTH-PROTOCOL.md',    false],
+    ['FAILURE-RECOVERY.md',  'FAILURE-RECOVERY.md',  false],
+  ];
+
+  const optionalTemplates = [
+    ['optional/SESSION-START-PROTOCOL.md', 'SESSION-START-PROTOCOL.md', false],
+    ['optional/PARTNERSHIP-AGREEMENT.md',  'PARTNERSHIP-AGREEMENT.md',  true],
+    ['optional/ADOPTION_LEVELS.md',        'ADOPTION_LEVELS.md',        false],
+    ['optional/FOLDER-STRUCTURE.md',       'FOLDER-STRUCTURE.md',       false],
   ];
 
   const descriptions = {
-    'RUNNING-DOCUMENT.md':       'The AI\'s memory across sessions (personalised)',
-    'PARTNERSHIP-AGREEMENT.md':  'Your operating agreement (personalised)',
-    'TRUTH-PROTOCOL.md':         'Anti-sycophancy rules',
-    'SESSION-START-PROTOCOL.md': 'How to start every session',
-    'FAILURE-RECOVERY.md':       'What to do when things break',
+    'RUNNING-DOCUMENT.md':       'Authoritative project state (personalised)',
     'CANONICAL-NUMBERS.md':      'Single source for all numbers (personalised)',
-    'FOLDER-STRUCTURE.md':       'Folder organisation guide',
+    'TRUTH-PROTOCOL.md':         'Anti-sycophancy and evidence rules',
+    'FAILURE-RECOVERY.md':       'What to do when things break',
+    'SESSION-START-PROTOCOL.md': 'Context-check and session-end prompts',
+    'PARTNERSHIP-AGREEMENT.md':  'Your operating agreement (personalised)',
+    'ADOPTION_LEVELS.md':        'Decision guide across Levels 0–4',
+    'FOLDER-STRUCTURE.md':       'Folder organisation guide for Level 4 work',
   };
 
-  for (const [srcFile, destFile, doFill] of templates) {
-    const src  = path.join(repoRoot, srcFile);
+  const selectedTemplates = isFull
+    ? [...coreTemplates, ...optionalTemplates]
+    : coreTemplates;
+
+  for (const [srcRel, destFile, doFill] of selectedTemplates) {
+    const src  = path.join(repoRoot, srcRel);
     const dest = path.join(govDir, destFile);
     if (doFill) {
       copyFilled(src, dest, vars);
     } else {
       fs.copyFileSync(src, dest);
     }
-    console.log(`  ✓  00-governance/${destFile}`);
-    console.log(`     ${descriptions[destFile]}`);
+    console.log('  ✓  00-governance/' + destFile);
+    console.log('     ' + descriptions[destFile]);
+    console.log('');
+  }
+
+  if (isFull) {
+    const agentsSrc  = path.join(repoRoot, 'templates', 'AGENTS.template.md');
+    const agentsDest = path.join(baseDir, 'AGENTS.md');
+    // Adapt the template for this generated project: governance files live in 00-governance/
+    let agentsText = fs.readFileSync(agentsSrc, 'utf8');
+    agentsText = agentsText
+      .replace(/^Copy this file to the root of \*\*your own project\*\*[^\n]*\n/m,
+        'Generated by scripts/init-project.js. Your governance files are in `00-governance/`.\n')
+      .replace(/`SESSION-START-PROTOCOL\.md` \(from `optional\/SESSION-START-PROTOCOL\.md` if you use the full set\)/g,
+        '`00-governance/SESSION-START-PROTOCOL.md`')
+      .replace(/`optional\/FOLDER-STRUCTURE\.md`/g, '`00-governance/FOLDER-STRUCTURE.md`');
+    fs.writeFileSync(agentsDest, agentsText);
+    console.log('  ✓  AGENTS.md');
+    console.log('     Agent instructions pointing to 00-governance/');
     console.log('');
   }
 
@@ -155,18 +184,18 @@ async function main() {
   console.log('');
 
   // ── Generate README ───────────────────────────────────────────────────────
-  write(path.join(baseDir, 'README.md'), makeReadme(name, project, goal, date, slug));
+  write(path.join(baseDir, 'README.md'), makeReadme(name, project, goal, date, slug, isFull));
   console.log('  ✓  README.md');
 
   // ── Final instructions ────────────────────────────────────────────────────
   const relPath = path.relative(process.cwd(), baseDir);
   console.log('');
   console.log('──────────────────────────────────────────────────────');
-  console.log('Done. Your governance folder is ready.');
+  console.log('Done. Your ' + (isFull ? 'full' : 'starter') + ' governance folder is ready.');
   console.log('');
   console.log('NEXT STEPS:');
   console.log('');
-  console.log(`  1. Open ${relPath}/00-governance/RUNNING-DOCUMENT.md`);
+  console.log('  1. Open ' + relPath + '/00-governance/RUNNING-DOCUMENT.md');
   console.log('     Fill in the sections still marked with [...]');
   console.log('     Especially: Rules, Active Projects, and Canonical Numbers.');
   console.log('');
@@ -175,9 +204,17 @@ async function main() {
   console.log('');
   console.log('  3. Start your first AI session with this prompt:');
   console.log('');
-  console.log('     "Read RUNNING-DOCUMENT.md and PARTNERSHIP-AGREEMENT.md');
-  console.log('      before we begin. Confirm you\'ve loaded them and tell me');
-  console.log('      what\'s most important to hold from them."');
+  if (isFull) {
+    console.log('     "Use the current RUNNING-DOCUMENT.md as the authoritative');
+    console.log('      project state and follow PARTNERSHIP-AGREEMENT.md.');
+    console.log('      Confirm current goal, active rules, next action, and any');
+    console.log('      context that seems stale or unclear."');
+  } else {
+    console.log('     "Use the current RUNNING-DOCUMENT.md as the authoritative');
+    console.log('      project state. Before we begin, confirm current goal,');
+    console.log('      active rules, next action, and any context that seems');
+    console.log('      stale or unclear."');
+  }
   console.log('');
   console.log('  4. When something goes wrong: Stop → Diagnose → Rollback → Note');
   console.log('     See 00-governance/FAILURE-RECOVERY.md');
@@ -185,82 +222,97 @@ async function main() {
   console.log('');
 }
 
-function makeReadme(name, project, goal, date, slug) {
+function makeReadme(name, project, goal, date, slug, isFull) {
   const projectTitle = project || 'My AI Project';
-  const ownerLine    = name    ? `**Owner:** ${name}  \n` : '';
-  const goalBlock    = goal    ? `\n> ${goal}\n` : '';
+  const ownerLine    = name ? '**Owner:** ' + name + '  \n' : '';
+  const goalBlock    = goal ? '\n> ' + goal + '\n' : '';
 
-  return `# ${projectTitle}
+  const coreRows = [
+    '| `00-governance/RUNNING-DOCUMENT.md` | Authoritative project state — read at every session start |',
+    '| `00-governance/CANONICAL-NUMBERS.md` | Single source for every number that matters — the AI never guesses |',
+    '| `00-governance/TRUTH-PROTOCOL.md` | Rules that prevent the AI from telling you what you want to hear |',
+    '| `00-governance/FAILURE-RECOVERY.md` | What to do when things break (Stop → Diagnose → Rollback → Note) |',
+  ];
 
-${ownerLine}**Created:** ${date}  
-**Framework:** AI/Agent Governance Templates
-${goalBlock}
----
+  const fullRows = [
+    '| `00-governance/SESSION-START-PROTOCOL.md` | Light and full context-check prompts plus session-end handoff |',
+    '| `00-governance/PARTNERSHIP-AGREEMENT.md` | How this human-AI collaboration works |',
+    '| `00-governance/ADOPTION_LEVELS.md` | Decision guide across Levels 0–4 |',
+    '| `00-governance/FOLDER-STRUCTURE.md` | How this folder is organised for Level 4 agent work |',
+    '| `AGENTS.md` | Agent instructions pointing to `00-governance/` |',
+  ];
 
-## Start Every Session
+  const tableRows = isFull ? [...coreRows, ...fullRows] : coreRows;
+  const agentsTreeLine = isFull ? ['├── AGENTS.md           ← Agent instructions pointing to 00-governance/'] : [];
 
-Paste this into your AI before doing anything else:
-
-\`\`\`
-Read RUNNING-DOCUMENT.md and CANONICAL-NUMBERS.md before we begin.
-Confirm you've loaded them. Tell me:
-1. Current project status and what we were working on
-2. Any rules I must follow
-3. Where we left off last session
-Then wait for my instructions.
-\`\`\`
-
----
-
-## Your Governance Files
-
-| File | Purpose |
-|------|---------|
-| \`00-governance/RUNNING-DOCUMENT.md\` | The AI's memory — read at every session start |
-| \`00-governance/PARTNERSHIP-AGREEMENT.md\` | How this collaboration works |
-| \`00-governance/TRUTH-PROTOCOL.md\` | Rules that prevent the AI from telling you what you want to hear |
-| \`00-governance/SESSION-START-PROTOCOL.md\` | Exact prompts for every session type |
-| \`00-governance/FAILURE-RECOVERY.md\` | What to do when things break (SDRN: Stop → Diagnose → Rollback → Note) |
-| \`00-governance/CANONICAL-NUMBERS.md\` | Every number that matters lives here — the AI never guesses |
-| \`00-governance/FOLDER-STRUCTURE.md\` | How this folder is organised and why |
-
----
-
-## Your Folder Structure
-
-\`\`\`
-${slug}/
-├── 00-governance/      ← The AI reads this first, every session
-├── 01-inputs/          ← Source material (read-only for the AI)
-├── 02-working/         ← Active work in progress
-├── 03-outputs/         ← Finished work (drafts/ and final/)
-└── 04-archive/         ← Deprecated files — never delete, archive here
-\`\`\`
-
----
-
-## What to Fill In Next
-
-Open \`00-governance/RUNNING-DOCUMENT.md\` and complete:
-
-- **Active Projects** — what you're actually working on right now
-- **Rules** — any rules the AI must follow (add these as you discover what needs protecting)
-- **Next Session** — where to resume
-
-Open \`00-governance/CANONICAL-NUMBERS.md\` and add any numbers that matter to your work.
-
----
-
-## When Things Break
-
-**Stop → Diagnose → Rollback → Note**
-
-See \`00-governance/FAILURE-RECOVERY.md\` for the full repair sequence and failure taxonomy.
-
----
-
-*Generated by AI/Agent Governance Setup · [livingframework.github.io](https://livingframework.github.io/)*
-`;
+  return [
+    '# ' + projectTitle,
+    '',
+    ownerLine + '**Created:** ' + date + '  ',
+    '**Framework:** LivingFramework AI/Agent Governance Templates (' + (isFull ? 'Full' : 'Starter') + ')',
+    goalBlock,
+    '---',
+    '',
+    '## Start Every Session',
+    '',
+    'Use this prompt before important work:',
+    '',
+    '```',
+    'Use the current RUNNING-DOCUMENT.md as the authoritative project state.',
+    'Before we begin, confirm:',
+    '1. current goal',
+    '2. active rules',
+    '3. next action',
+    '4. any context that seems stale or unclear',
+    '```',
+    '',
+    '---',
+    '',
+    '## Your Governance Files',
+    '',
+    '| File | Purpose |',
+    '|------|---------|',
+    ...tableRows,
+    '',
+    '---',
+    '',
+    '## Your Folder Structure',
+    '',
+    '```',
+    slug + '/',
+    ...agentsTreeLine,
+    '├── 00-governance/      ← Authoritative governance files',
+    '├── 01-inputs/          ← Source material (read-only for the AI)',
+    '├── 02-working/         ← Active work in progress',
+    '├── 03-outputs/         ← Finished work (drafts/ and final/)',
+    '└── 04-archive/         ← Deprecated files — never delete, archive here',
+    '```',
+    '',
+    '---',
+    '',
+    '## What to Fill In Next',
+    '',
+    'Open `00-governance/RUNNING-DOCUMENT.md` and complete:',
+    '',
+    '- **Active Projects** — what you\'re actually working on right now',
+    '- **Rules** — any rules the AI must follow (add these as you discover what needs protecting)',
+    '- **Next Session** — where to resume',
+    '',
+    'Open `00-governance/CANONICAL-NUMBERS.md` and add any numbers that matter to your work.',
+    '',
+    '---',
+    '',
+    '## When Things Break',
+    '',
+    '**Stop → Diagnose → Rollback → Note**',
+    '',
+    'See `00-governance/FAILURE-RECOVERY.md` for the full repair sequence and failure taxonomy.',
+    '',
+    '---',
+    '',
+    '*Generated by AI/Agent Governance Setup · [livingframework.github.io](https://livingframework.github.io/)*',
+    '',
+  ].join('\n');
 }
 
 main().catch(err => {

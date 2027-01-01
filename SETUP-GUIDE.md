@@ -8,15 +8,15 @@ The AI's own features (projects, uploaded files, memory, folders) help it reach 
 
 ## 1. Start with the lightest level that protects the work
 
-Use `ADOPTION_LEVELS.md` to choose:
+Use `optional/ADOPTION_LEVELS.md` to choose:
 
 | Level | Name | Files |
 |---|---|---|
 | Level 0 | Native AI Only | none; the AI's built-in features only |
-| Level 1 | Light Governance | `RUNNING-DOCUMENT.md` (+ optional `SESSION-START-PROTOCOL.md`) |
-| Level 2 | Governed Work | Level 1 + `CANONICAL-NUMBERS.md` + `FAILURE-RECOVERY.md` + `SESSION-START-PROTOCOL.md` |
-| Level 3 | Partnership Governance | Level 2 + `PARTNERSHIP-AGREEMENT.md` + `TRUTH-PROTOCOL.md` |
-| Level 4 | Agent / Agentic Workflow Governance | Level 3 + `FOLDER-STRUCTURE.md` + `Agent_Session_Updates.md` if background work runs |
+| Level 1 | Light Governance | `RUNNING-DOCUMENT.md` (+ optional `optional/SESSION-START-PROTOCOL.md`) |
+| Level 2 | Governed Work | Level 1 + `CANONICAL-NUMBERS.md` + `FAILURE-RECOVERY.md` + `optional/SESSION-START-PROTOCOL.md` |
+| Level 3 | Partnership Governance | Level 2 + `optional/PARTNERSHIP-AGREEMENT.md` + `TRUTH-PROTOCOL.md` |
+| Level 4 | Agent / Agentic Workflow Governance | Level 3 + `optional/FOLDER-STRUCTURE.md` + `Agent_Session_Updates.md` if background work runs |
 
 Use the lightest structure that protects the work. If governance feels like bureaucracy, simplify it.
 
@@ -40,7 +40,7 @@ If your memory, project context, or prior chat conflicts with these files, treat
 Get explicit approval before sending, deleting, publishing, or spending anything.
 ```
 
-If you are at Level 3, you can add the activation line from `PARTNERSHIP-AGREEMENT.md`:
+If you are at Level 3, you can add the activation line from `optional/PARTNERSHIP-AGREEMENT.md`:
 
 > "We operate under PARTNERSHIP-AGREEMENT.md. Core principle: truth over ego. Use current authoritative project files, challenge weak reasoning, and label uncertainty clearly."
 
@@ -61,7 +61,7 @@ Record what the AI may be relying on in the **Native AI / Agent Context** table 
 
 ## 5. Start important sessions with a context check
 
-Before important work, use the Minimum Viable Start from `SESSION-START-PROTOCOL.md`:
+Before important work, use the Minimum Viable Start from `optional/SESSION-START-PROTOCOL.md`:
 
 ```text
 Use the current RUNNING-DOCUMENT.md as the authoritative project state.
@@ -76,7 +76,7 @@ Before we begin, confirm:
 
 ## 6. Agent or file modes (Level 4)
 
-If an agent can read, edit, or create files, use `FOLDER-STRUCTURE.md`:
+If an agent can read, edit, or create files, use `optional/FOLDER-STRUCTURE.md`:
 
 - Put the governance files in `00-governance/`.
 - Keep source material in `01-inputs/`. The AI may read these, but should not overwrite them.
@@ -102,8 +102,8 @@ Platform features and menus change often. These notes were checked against offic
 
 - **Projects and project knowledge:** upload the core files to the project's knowledge base, and add the short standing instructions with **Set project instructions**. Context is not shared across chats within a project unless it is added to the project knowledge base, so keep the current files there.
 - **Memory:** each project has its own memory, used alongside your memory from chats outside projects. Section 4 applies.
-- **Cowork:** Cowork projects have their own instructions, files, and memory, and can use a local folder on your computer as context. This is a Level 4 setup, so use `FOLDER-STRUCTURE.md`.
-- **Claude Code:** reads a `CLAUDE.md` file (or `AGENTS.md`) at the start of every session in that folder. Keep `CLAUDE.md` short and point it at `00-governance/` rather than copying the rules into it.
+- **Cowork:** Cowork projects have their own instructions, files, and memory, and can use a local folder on your computer as context. This is a Level 4 setup, so use `optional/FOLDER-STRUCTURE.md`.
+- **Claude Code:** reads a `CLAUDE.md` file (or `AGENTS.md`) at the start of every session in that folder. Keep `CLAUDE.md` short and point it at `00-governance/` rather than copying the rules into it. If the project has a `CLAUDE.md`, add `@AGENTS.md` to it, because Claude Code does not read `AGENTS.md` when `CLAUDE.md` exists.
 
 ### Gemini
 
@@ -117,7 +117,7 @@ Platform features and menus change often. These notes were checked against offic
 - **Projects:** Grok on grok.com has Projects, which hold project files and project instructions. Grok's official notes describe a project config tab for instructions. Put the core files for your level in the project and the short standing instructions from section 3 in the project instructions.
 - **Files in chat:** you can upload files directly in any chat.
 - **Custom instructions and memory:** Grok has custom instructions and a memory summary you can correct. Section 4 applies.
-- **Grok Build:** a coding tool whose agent can edit files. It reads an `AGENTS.md` file in the project folder. This is Level 4 work, so use `FOLDER-STRUCTURE.md` and keep `AGENTS.md` as a short pointer to `00-governance/`.
+- **Grok Build:** a coding tool whose agent can edit files. It reads an `AGENTS.md` file in the project folder. This is Level 4 work, so use `optional/FOLDER-STRUCTURE.md` and keep `AGENTS.md` as a short pointer to `00-governance/`.
 
 ---
 

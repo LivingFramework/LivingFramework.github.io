@@ -1,6 +1,6 @@
 # Filled-In Examples
 
-> See the seven governance templates in action, for three different contexts.
+> See the governance templates in action, for three different contexts. The core kit is 4 files; these examples show the full set of 7 filled-in templates.
 
 Blank templates tell you what to fill in. These examples show you what they look like when filled in — with real projects, real rules, real failure episodes, and real decisions.
 
