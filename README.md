@@ -21,7 +21,7 @@ Start here. Most projects never need more than these four files.
 | [TRUTH-PROTOCOL.md](TRUTH-PROTOCOL.md) | Anti-sycophancy, evidence labelling, confidence levels, and verification rules |
 | [FAILURE-RECOVERY.md](FAILURE-RECOVERY.md) | Visible repair protocol (`STOP → DIAGNOSE → ROLLBACK → NOTE`) and explicit approval rule |
 
-The other four templates are in [optional/](optional/). Looking for the original 2025 templates? They are kept unchanged in [legacy/2025/](legacy/2025/).
+The other four templates are in [optional/](optional/). Looking for the versions from before the January 2027 update? They are kept unchanged in [legacy/pre-2027/](legacy/pre-2027/).
 
 ---
 
@@ -98,4 +98,6 @@ These templates are the AI/agent implementation layer of the **[LC-OS research c
 
 *Use the lightest structure that protects the work.*
 
-<sub>Originally built for Claude Cowork in 2025, now updated to be AI-agnostic. Looking for the original 2025 templates? They are kept unchanged in [legacy/2025/](legacy/2025/).</sub>
+Released under the [MIT License](LICENSE). Use freely; attribution appreciated.
+
+<sub>Adapted for Claude Cowork in January 2026 from earlier LC-OS work in 2025, now updated to be AI-agnostic. The versions from before the January 2027 update are kept unchanged in [legacy/pre-2027/](legacy/pre-2027/).</sub>

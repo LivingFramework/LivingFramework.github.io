@@ -11,7 +11,7 @@ This repository holds the **LivingFramework** AI-agnostic governance templates, 
 - **`examples/`:** Three filled-in worked examples (freelance consultant, PhD researcher, insurance policy servicing)
 - **`scripts/`:** Zero-dependency Node.js project initialiser (`init-project.js`)
 - **`docs/`:** The GitHub Pages website (`livingframework.github.io`)
-- **`legacy/2025/`:** Read-only historical archive of the original 2025 templates — **never edit**
+- **`legacy/pre-2027/`:** Read-only historical archive of the templates from before the January 2027 update — **never edit**
 
 ## Rules for agents working in this repository
 
